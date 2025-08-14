@@ -2,13 +2,28 @@ version: 2
 
 models:
   - name: stg_orders
-    description: Vue de staging pour les commandes
+    description: Vue de staging des commandes
     columns:
       - name: order_id
         description: Identifiant unique de la commande
-      - name: customer_name
-        description: Nom du client
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: Identifiant du client (FK vers stg_customers.customer_id)
+        tests:
+          - not_null
+          - relationships:          # BONUS : intégrité référentielle
+              to: ref('stg_customers')
+              field: customer_id
+
       - name: ordered_at
-        description: Date de la commande
+        description: Date/heure de commande
+        tests:
+          - not_null
+
       - name: store_id
-        description: Identifiant du magasin
+        description: Identifiant du magasin/source
+        tests:
+          - not_null
